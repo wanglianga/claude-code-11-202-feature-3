@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-12T07:11:36.206Z",
+  "startedAt": "2026-12-12T10:32:12.624Z",
   "viewport": {
     "width": 1000,
     "height": 740
@@ -37,9 +37,9 @@
       "detail": "dom= net="
     },
     {
-      "name": "S2 通告到达→临时指引出画 1.3 ms ≤ 250 ms",
+      "name": "S2 通告到达→临时指引出画 2.9 ms ≤ 250 ms",
       "ok": true,
-      "detail": "1.3 ms"
+      "detail": "2.9 ms"
     },
     {
       "name": "S2 通告后二楼旧 open 图/主线/旧东口已撤",
@@ -62,9 +62,9 @@
       "detail": ""
     },
     {
-      "name": "S2 最后新资料到达→新版全图可查阅 1.4 ms ≤ 350 ms",
+      "name": "S2 最后新资料到达→新版全图可查阅 1.9 ms ≤ 350 ms",
       "ok": true,
-      "detail": "1.4 ms"
+      "detail": "1.9 ms"
     },
     {
       "name": "S2 资料到齐后自动出图、无需再次点击（check 按钮只点了一次）",
@@ -102,9 +102,9 @@
       "detail": "count=1"
     },
     {
-      "name": "S2 二楼紧急新增通告+图纸文件 6930 B ≤ 12288 B (12 KiB)",
+      "name": "S2 二楼紧急新增通告+图纸文件 6988 B ≤ 12288 B (12 KiB)",
       "ok": true,
-      "detail": "6930 B"
+      "detail": "6988 B"
     },
     {
       "name": "S2 全程数据与最终画面零泄露",
@@ -122,14 +122,14 @@
       "detail": "/data/open/floors/2.open.json"
     },
     {
-      "name": "S3 通告到达→临时指引 1.3 ms ≤ 250 ms（旧图仍在途）",
+      "name": "S3 通告到达→临时指引 1.9 ms ≤ 250 ms（旧图仍在途）",
       "ok": true,
-      "detail": "1.3 ms"
+      "detail": "1.9 ms"
     },
     {
-      "name": "S3 新图到达→出画 4.6 ms ≤ 350 ms",
+      "name": "S3 新图到达→出画 3.7 ms ≤ 350 ms",
       "ok": true,
-      "detail": "4.6 ms"
+      "detail": "3.7 ms"
     },
     {
       "name": "S3 旧图放行后二楼仍是 closed 新图，未被迟到旧资料覆盖",
@@ -139,7 +139,7 @@
     {
       "name": "S3 迟到旧二楼响应被代次/指针守卫丢弃",
       "ok": true,
-      "detail": "[{\"t\":1033.6,\"type\":\"stale-response-discarded\",\"floor\":2,\"url\":\"./data/open/floors/2.open.json\",\"reason\":\"stale-token\"}]"
+      "detail": "[{\"t\":1949.8,\"type\":\"stale-response-discarded\",\"floor\":2,\"url\":\"./data/open/floors/2.open.json\",\"reason\":\"stale-token\"}]"
     },
     {
       "name": "S3 请求日志标记旧响应 discarded",
@@ -162,9 +162,9 @@
       "id": "S1",
       "name": "空白会话 先看一楼再并看二楼",
       "shots": [
-        "/workspace/202/verify/shots/s1-01-f1.png",
-        "/workspace/202/verify/shots/s1-02-f1f2.png",
-        "/workspace/202/verify/shots/s1-03-f2-panel.png"
+        "/workspace/202-feature-3/verify/shots/s1-01-f1.png",
+        "/workspace/202-feature-3/verify/shots/s1-02-f1f2.png",
+        "/workspace/202-feature-3/verify/shots/s1-03-f2-panel.png"
       ],
       "waited": [
         "/data/current.json (268 B)",
@@ -202,8 +202,8 @@
         }
       ],
       "paintTimings": {
-        "paint-1-open": 110.60000000149012,
-        "paint-2-open": 359.79999999701977,
+        "paint-1-open": 325,
+        "paint-2-open": 626.6999999955297,
         "notice-arrived": null
       },
       "f1": {
@@ -238,17 +238,17 @@
       "id": "S2",
       "name": "已看一楼三楼后切换二楼并接收封闭",
       "shots": [
-        "/workspace/202/verify/shots/s2-01-f1f3.png",
-        "/workspace/202/verify/shots/s2-02-f1f2-open.png",
-        "/workspace/202/verify/shots/s2-03-temp.png",
-        "/workspace/202/verify/shots/s2-04-global.png",
-        "/workspace/202/verify/shots/s2-05-f1f3-during-wait.png",
-        "/workspace/202/verify/shots/s2-06-back-temp-before.png",
-        "/workspace/202/verify/shots/s2-07-new-closed.png",
-        "/workspace/202/verify/shots/s2-08-f1f2-after.png"
+        "/workspace/202-feature-3/verify/shots/s2-01-f1f3.png",
+        "/workspace/202-feature-3/verify/shots/s2-02-f1f2-open.png",
+        "/workspace/202-feature-3/verify/shots/s2-03-temp.png",
+        "/workspace/202-feature-3/verify/shots/s2-04-global.png",
+        "/workspace/202-feature-3/verify/shots/s2-05-f1f3-during-wait.png",
+        "/workspace/202-feature-3/verify/shots/s2-06-back-temp-before.png",
+        "/workspace/202-feature-3/verify/shots/s2-07-new-closed.png",
+        "/workspace/202-feature-3/verify/shots/s2-08-f1f2-after.png"
       ],
       "waited": [],
-      "noticeToTempMs": 1.3,
+      "noticeToTempMs": 2.9,
       "oldStateAfterNotice": {
         "openSvg": false,
         "mainRoute": false,
@@ -256,7 +256,7 @@
         "tempText": "到临时围挡前右转，沿中部通道到东口。",
         "banner": "二楼图纸正在更新 —— 已撤下原路线与旧东口， 以下为该批封闭通告中获准公开的临时指引"
       },
-      "mapToPaintMs": 1.4,
+      "mapToPaintMs": 1.9,
       "closedInfo": {
         "routes": [
           {
@@ -293,11 +293,11 @@
       "networkAfterCheck": {
         "refetch13": [],
         "closedReqCount": 1,
-        "closedBytes": 6705,
+        "closedBytes": 6763,
         "noticeCount": 1,
         "currentCheckCount": 1
       },
-      "emergencyDiskBytes": 6930,
+      "emergencyDiskBytes": 6988,
       "dataResources": [
         {
           "path": "/data/current.json",
@@ -331,15 +331,15 @@
         },
         {
           "path": "/data/closed/floors/2.closed.json",
-          "bytes": 6705,
+          "bytes": 6763,
           "status": 200
         }
       ],
-      "totalDataBytes": 27566,
+      "totalDataBytes": 27624,
       "probe": {
-        "tempDomAt": 835.8999999985099,
-        "readyDomAt": 2854.3000000044703,
-        "oldOpenGoneAt": 835.8999999985099
+        "tempDomAt": 923.2000000029802,
+        "readyDomAt": 2935.60000000149,
+        "oldOpenGoneAt": 923.2000000029802
       },
       "pageErrors": [],
       "pass": true
@@ -348,13 +348,13 @@
       "id": "S3",
       "name": "旧二楼资料迟到队列对照",
       "shots": [
-        "/workspace/202/verify/shots/s3-01-old-held-loading.png",
-        "/workspace/202/verify/shots/s3-02-temp-while-old-held.png",
-        "/workspace/202/verify/shots/s3-03-new-closed-before-release.png",
-        "/workspace/202/verify/shots/s3-04-after-stale-old-released.png"
+        "/workspace/202-feature-3/verify/shots/s3-01-old-held-loading.png",
+        "/workspace/202-feature-3/verify/shots/s3-02-temp-while-old-held.png",
+        "/workspace/202-feature-3/verify/shots/s3-03-new-closed-before-release.png",
+        "/workspace/202-feature-3/verify/shots/s3-04-after-stale-old-released.png"
       ],
-      "noticeToTempMs": 1.3,
-      "mapToPaintMs": 4.6,
+      "noticeToTempMs": 1.9,
+      "mapToPaintMs": 3.7,
       "release": {
         "ok": true,
         "released": 1,
@@ -367,7 +367,7 @@
       },
       "staleDiscardedEvents": [
         {
-          "t": 1033.6,
+          "t": 1949.8,
           "type": "stale-response-discarded",
           "floor": 2,
           "url": "./data/open/floors/2.open.json",
@@ -403,13 +403,13 @@
         },
         {
           "path": "/data/closed/floors/2.closed.json",
-          "bytes": 6705,
+          "bytes": 6763,
           "status": 200
         }
       ],
       "pass": true
     }
   ],
-  "finishedAt": "2026-12-12T07:11:42.937Z",
+  "finishedAt": "2026-12-12T10:32:21.171Z",
   "allPassed": true
 }

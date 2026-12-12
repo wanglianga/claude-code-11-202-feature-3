@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { controller, useVenueState } from './app/releaseStore';
 import { MapPanel } from './components/MapPanel';
 import { Wayfinder } from './components/Wayfinder';
+import { MonoPrintSection } from './components/MonoPrintSection';
 import { FLOOR_LABELS } from './app/views';
 import './styles.css';
 
@@ -121,6 +122,8 @@ function ViewerApp() {
           </div>
         )}
       </section>
+
+      <MonoPrintSection />
 
       <Wayfinder />
 

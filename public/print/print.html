@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>二楼黑白图 · 两尺寸打印包装页</title>
+    <style>
+      /* 两个命名页面：同一 SVG 分别适配整层张贴与前台递阅图框，页边距为 0。 */
+      @page large { size: 166.4mm 78mm; margin: 0; }
+      @page small { size: 115.2mm 54mm; margin: 0; }
+      html, body { margin: 0; padding: 0; background: #fff; }
+      .frame { box-sizing: border-box; display: flex; align-items: center; justify-content: center; break-after: page; page-break-after: always; }
+      .frame img { display: block; width: 100%; height: 100%; }
+      #frame-large { width: 166.4mm; height: 78mm; page: large; }
+      #frame-small { width: 115.2mm; height: 54mm; page: small; break-after: auto; page-break-after: auto; }
+      /* 屏幕预览时加灰底与投影，打印时不出现。 */
+      @media screen {
+        body { background: #6f7770; padding: 14px; }
+        .frame { background: #fff; margin: 0 auto 14px; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
+        .frame::after { content: attr(data-size); position: absolute; }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="frame-large" class="frame" data-size="166.4 × 78 mm（整层张贴）">
+      <img src="./floor-2-mono.svg" alt="二楼黑白疏散图 · 整层张贴 166.4×78 毫米" />
+    </section>
+    <section id="frame-small" class="frame" data-size="115.2 × 54 mm（前台递阅）">
+      <img src="./floor-2-mono.svg" alt="二楼黑白疏散图 · 前台递阅 115.2×54 毫米" />
+    </section>
+  </body>
+</html>

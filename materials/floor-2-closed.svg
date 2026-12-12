@@ -4,9 +4,9 @@
     <circle id="out" fill="#1467ad" r="8" data-approval="public" />
     <circle id="staff-mark" fill="#aa1b69" r="8" data-approval="staff" />
   </defs>
-  <polyline id="detour" points="25,90 138,90 138,164 490,164 490,110 565,110" data-approval="public" data-kind="walk" />
+  <polyline id="detour" points="25,90 138,90 138,164 300,164 450,164 450,110 565,110" data-approval="public" data-kind="walk" />
   <polyline id="main" points="25,90 280,90 280,62 565,62" data-approval="staff" data-kind="walk" />
-  <polyline id="backup" points="25,210 310,210 310,252 565,252" data-approval="public" data-kind="step-free" />
+  <polyline id="backup" points="25,210 96,210 96,164 138,164 300,164 300,136 480,136 480,252 565,252" data-approval="public" data-kind="step-free" />
   <polyline id="staff-passage" points="100,35 600,35" data-approval="staff" data-kind="staff" />
   <use href="#out" x="30" y="90" data-approval="public" aria-label="西口" />
   <use href="#out" x="568" y="110" data-approval="public" aria-label="改走东口" />

@@ -159,16 +159,24 @@ npm run verify
 
 ```bash
 npm run verify:publisher   # 自启 server.py:8090，19 项断言（登录/鉴权边界/签发/公众页联动/观察窗/五份问路单）
+npm run verify:mono        # 二楼黑白图三链：几何/泄露审计 + Chromium 下载/断网/打印 + 150dpi 纸面核对
+```
+
+`verify:mono` 的纸面像素分析依赖 Pillow 与 PyMuPDF（仅测试期、非交付运行依赖），首次使用先建虚拟环境：
+
+```bash
+/opt/python-3.12/bin/python3 -m venv .venv
+.venv/bin/pip install -i https://pypi.tuna.tsinghua.edu.cn/simple pillow pymupdf
 ```
 
 ### 5.2 本次实际执行结果（2026-12-12，容器内普通本地连接，连续多轮稳定）
 
-**`npm run verify`：29/29 断言通过，三场景全部 ✅**（连续两轮）。关键实测：
+**`npm run verify`：29/29 断言通过，三场景全部 ✅**（2026-12-12 连续三轮稳定）。S3 给封闭新图注入 800ms 代理延迟，使临时指引相位在旧图挂起期间有确定可见帧，避免零延迟下临时帧仅存数毫秒被立即替换的时序竞态（应用内 250/350ms 计时口径不变）。关键实测：
 
 | 核对项 | 上限 | 实测 | 结论 |
 | --- | --- | --- | --- |
 | S1 空白会话 一楼→并看二楼，实收 current+F1+F2 数据 | 18 KiB（18432 B） | **13655 B**（268+6689+6698） | ✅ 余量 4777 B |
-| S2 二楼紧急新增 notice+2.closed 文件 | 12 KiB（12288 B） | **6930 B**（225+6705，按文件实际字节） | ✅ 余量 5358 B |
+| S2 二楼紧急新增 notice+2.closed 文件 | 12 KiB（12288 B） | **6988 B**（225+6763，按文件实际字节） | ✅ 余量 5300 B |
 | 通告到达→临时指引出画（应用内 performance 计时） | 250 ms | **1.2 ms**（S2/S3 均 ~1–5 ms 量级） | ✅ |
 | 最后新资料到达→新版全图可查阅 | 350 ms | **1.9 ms**（S2）/ **8.5 ms**（S3） | ✅ |
 | 换版后一楼/三楼已看几何/图例重复下载 | 0 | `refetch13=[]`；`2.closed` 仅请求 1 次 | ✅ |
@@ -202,10 +210,16 @@ src/
   app/instrument.ts              事件环与 performance 计时
   components/MapFigure.tsx       SVG 实画（路线/箭头/出口/标记/地点，保留 data-* 验收钩子）
   components/MapPanel.tsx        楼层面板（loading/temporary/map 三相位、观察窗、图例）
+  components/MonoPrintSection.tsx 二楼黑白补印图入口（预览/下载 SVG/两尺寸打印包装页）
   components/TemporaryGuide.tsx  通告临时指引
   components/Wayfinder.tsx      问路指引 + 五份标准问路单
 scripts/release_lib.py           审定过滤/数据组装/交接台账（构建与 server 共用）
 scripts/build_data.py            生成 public/data + 泄露自检 + 字节核算
+scripts/build_mono_sheet.py      生成单份可断网二楼黑白 SVG（public/print/floor-2-mono.svg）
+public/print/print.html          166.4×78 / 115.2×54 mm 两命名页面打印包装页
+verify/run-mono-print.cjs        1000×740 下载 + 断网打开 + 两尺寸 PDF（13 项断言）
+verify/analyze-paper.py          PDF 150dpi 灰度纸面像素核对（80 项断言，.venv 依赖）
+verify/check-mono-geometry.cjs   黑白 SVG 几何 ≤5 单位与零泄露静态审计（16 项断言）
 scripts/build-batches.sh         重建 release-open / release-closed
 server.py                        静态服务 + /api/login|state|publish|handover（标准库）
 verify/test-proxy.cjs            时序/延迟/挂起/字节代理
@@ -220,3 +234,72 @@ Dockerfile / docker-compose.yml / .dockerignore
 - 仅使用题目指定的 React/TypeScript/Vite 栈与 Python 标准库构建脚本；不依赖外部地图/字体/接口，所有媒体与数据均为本地合成样本。
 - 公众页与发布端均为静态构建；`server.py` 的发布 API 是「模拟站点」的一部分，用于让值班员动作在本机/容器内真实改写当前指针并供验收联动；静态托管（如对象存储 + CDN）下，发布动作由 `npm run build-batches` 产出的批次目录/部署流程完成，发布端会明确给出降级指引。
 - 本任务交付的是带业务操作页面的前端/全栈工程，按约束不要求 OpenAPI/Swagger；`server.py` 的四个 JSON 接口已在上方与代码中说明。
+
+---
+
+## 8. 二楼黑白补印图（202-3，可断网 SVG · 两种纸面）
+
+临时围挡改线后，值班员需要一张整层黑白张贴图与一张较小的前台递阅图。本功能在**公众看图页内**提供「二楼黑白补印图」入口（`src/components/MonoPrintSection.tsx`），交付**单份、可断网打开、自带打印所需内容**的 SVG。
+
+### 8.1 数据来源与制图约定
+
+构建时 `scripts/build_mono_sheet.py`（已挂入 `npm run build`，Docker 构建同样执行）只读取经审定的公开资料：
+
+- `materials/floor-2-closed.svg`：复用 `release_lib.parse_svg_public`，仅取 `data-approval="public"` 的 `detour`（普通）/`backup`（无阶）两条中心线，`main`、`staff-passage` 等停用/馆内路线在解析阶段即被剔除；
+- `materials/plans.json`：`visible=true` 的 63 个公开地点与 104 个公开标记线稿（剥离 `internal`、剔除 8 个馆内交接点）；
+- `materials/mono-print-sheets.json`：随题黑白制图截面（共用段 138,164→300,164、上跨范围 438,124,24,24、纸面核对位置、两种纸面毫米尺寸）。
+
+黑白画法（**图例与图中画法逐项一致**）：
+
+| 图意 | 画法 |
+| --- | --- |
+| 普通路线 | 黑色实线 |
+| 无阶路线 | 黑色虚线（dash 9/6） |
+| 共用段 | 实线与虚线在原中心线两侧平行（偏移 ±3.5，笔画外沿恰好落在中心线 ±5.0 图纸单位内） |
+| 上跨·不可转线 | 白底黑框**桥面板**：无阶虚线自板面跨越，普通实线在板边明确中断（不是路口），旁注「不可转线」 |
+| 出口 / 终点箭头 | 黑色实心圆（位置同公开图）+ 两路线各一个实心箭头指向本路线获准出口 |
+| 楼层识别 | 图内标题「二楼黑白疏散图 · 2F」 |
+
+路线在**共用段之前、共用段、分岔之后**三段连续可追读；分岔后普通实线沿 y=164 到「改走东口」，无阶虚线沿 y=136 下行到「东侧无阶出口」。
+
+### 8.2 交付物与两种纸面
+
+- `public/print/floor-2-mono.svg`：**单份 12858 B（≤18 KiB）**，无脚本、无外链图片/字体/href，仅有一个 SVG 命名空间 URI（不产生网络请求），断网 `file://` 可直接打开与打印；
+- `public/print/print.html`：打印包装页，含两个命名 `@page`——`166.4mm × 78mm`（整层张贴）与 `115.2mm × 54mm`（前台递阅），页边距 0，同一 SVG 等比适配；浏览器「打印为 PDF」一次输出两页。
+
+### 8.3 实测验证（2026-12-12，容器内，Playwright Chromium 1000×740）
+
+一条命令复跑三条链：`npm run verify:mono`（纸面分析依赖装在项目 `.venv` 的 Pillow/PyMuPDF，非交付运行依赖）。
+
+**① 几何与零泄露静态审计 `verify/check-mono-geometry.cjs`：17/17 通过**
+
+- 单份 SVG 12858 B ≤ 18432 B；`dist` 内文件与源文件逐字节一致；
+- 对全部路线笔迹（按 M/L/H/V 路径解析后逐段采样）求到两条公开中心线的距离，**最大偏差 5.00 单位 ≤ 5**；
+- 三个出口圆点 (30,90)/(568,110)/(568,252) 与公开图同位置；零馆内标注/未批准图例/停用路线/脚本。
+
+**② Chromium 下载与断网打开 `verify/run-mono-print.cjs`：13/13 通过**
+
+- 1000×740 打开公众站点，从黑白入口下载的字节与 `dist/print/floor-2-mono.svg` 完全一致，响应 `Content-Type: image/svg+xml`；
+- 另开**断网** Chromium（http/https 全部 abort）以 `file://` 独立打开同一份文件：零外部请求、零页面错误、SVG 正常渲染；
+- 断网上下文按 166.4×78mm、115.2×54mm 各打印一份 PDF，包装页再输出两页 PDF（产物在 `verify/mono-pdf/`，已 gitignore）。
+
+**③ 150 dpi 黑白纸面核对 `verify/analyze-paper.py`：80/80 通过（4 张纸面 × 20 项）**
+
+PDF 以 150 dpi 灰度渲染并二值化，按随题截面位置做带域像素统计。图框实测：
+
+| 纸面 | 目标尺寸 | 实测（mm） | 偏差 | 150 dpi 像素 |
+| --- | --- | --- | --- | --- |
+| 整层（直接打印） | 166.4×78 | 166.54×78.32 | 0.14 / 0.32 | 984×463 |
+| 递阅（直接打印） | 115.2×54 | 115.40×54.36 | 0.20 / 0.36 | 682×321 |
+| 包装页·整层 | 166.4×78 | 166.54×77.98 | 0.14 / 0.02 | 984×461 |
+| 包装页·递阅 | 115.2×54 | 115.40×54.02 | 0.20 / 0.02 | 682×319 |
+
+宽高偏差均 ≤ 0.5mm。核对结论（含最小递阅图）：
+
+- **共用段 (180,164)/(260,164)**：上实线带、下虚线带黑占比显著高于中心白缝带，两线都可走、不会看成一条；该处 (255,162) 的公开标记 31 会在白缝留下细笔迹，属正常底图元素，粗路线仍明显可分；
+- **分岔后**：普通实线沿 y=164、无阶虚线沿 y=136 各自连续，分别抵达对应出口与终点箭头；
+- **上跨处**：两侧虚线连续，普通竖线在桥面上方 (450,116)、下方 (450,155) 各有继续，桥面内部竖线带黑占比 **0.00**（彻底中断，无转向连接），「不可转线」标注有字迹；
+- 两个终点箭头、三个出口、楼层标题与六项图例在两种纸面均有可辨字迹（留档裁剪见 `verify/mono-paper/`，已 gitignore；机读结果 `verify/mono-paper-results.json`）。
+
+> 预览可辨性与缩小后混淆记录：图例、桥面板、共用段平行双线在 1000×740 预览中清晰；缩小到 115.2×54mm（682×319px）后，桥面板的实线中断与「不可转线」仍可辨，未与另一条路线混淆；共用段两粗线间始终保留白缝，不会并成单线。
+

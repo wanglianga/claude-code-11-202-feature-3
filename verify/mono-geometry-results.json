@@ -1,0 +1,91 @@
+{
+  "total": 17,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "SVG 单份 ≤ 18 KiB",
+      "ok": true,
+      "detail": "12858 B"
+    },
+    {
+      "name": "dist 内 SVG 与源文件一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全部路线笔迹在原中心线两侧 5 图纸单位以内",
+      "ok": true,
+      "detail": "最大偏差 5.00 单位"
+    },
+    {
+      "name": "中心线 detour 起终点被图面覆盖",
+      "ok": true,
+      "detail": "d=0.00/0.00"
+    },
+    {
+      "name": "中心线 backup 起终点被图面覆盖",
+      "ok": true,
+      "detail": "d=0.00/0.00"
+    },
+    {
+      "name": "出口圆点 (30,90) 与公开图同位置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "出口圆点 (568,110) 与公开图同位置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "出口圆点 (568,252) 与公开图同位置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "终点箭头两处（565,110 / 565,252）均在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "黑白 SVG 零馆内标注/未批准图例/停用路线/脚本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "打印包装页零敏感词",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "共用段为 138,164 → 300,164",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "上跨范围 438,124,24,24 且在上路线为 detour/backup 之一",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "纸面规格 166.4×78 与 115.2×54 mm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SVG 内含两种纸面所需的 mm 尺寸声明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "楼层识别 2F/二楼 在图内",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "根节点带楼层/版次数据属性（data-floor=2, data-revision=closed）",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

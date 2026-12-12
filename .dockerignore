@@ -2,8 +2,17 @@ node_modules/
 dist/
 release-open/
 release-closed/
+.venv/
 verify/shots/
+verify/mono-pdf/
+verify/mono-paper/
+verify/mono-shots/
+verify/mono-download/
 verify/acceptance-results.json
+verify/publisher-results.json
+verify/mono-print-results.json
+verify/mono-paper-results.json
+verify/mono-geometry-results.json
 verify/report.md
 work/
 .git/

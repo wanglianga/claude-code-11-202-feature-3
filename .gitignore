@@ -98,3 +98,9 @@ temp/
 *recording*.webm
 *recording*.mp4
 *trace*.jsonl
+
+# 202-3 黑白图验证二进制产物（结果 JSON 保留入库）
+verify/mono-pdf/
+verify/mono-paper/
+verify/mono-shots/
+verify/mono-download/

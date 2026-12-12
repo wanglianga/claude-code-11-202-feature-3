@@ -277,3 +277,45 @@ table.effective-table, table.audit-table { width: 100%; border-collapse: collaps
   .stage-dual { grid-template-columns: 1fr; }
   .map-panel { box-shadow: none; border: 0; }
 }
+
+/* ---------- 二楼黑白补印图入口 ---------- */
+.mono-section {
+  max-width: 1180px;
+  margin: 18px auto 8px;
+  padding: 0 18px;
+}
+.mono-head h2 { font-size: 1.18rem; margin: 0 0 6px; }
+.mono-sub { margin: 0 0 12px; color: var(--ink-soft); font-size: .9rem; max-width: 920px; }
+.mono-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px 16px;
+}
+.mono-preview { margin: 0; }
+.mono-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid #d7ded6;
+  border-radius: 8px;
+}
+.mono-preview figcaption { margin-top: 6px; font-size: .8rem; color: var(--ink-soft); }
+.mono-meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  margin: 12px 0;
+  font-size: .86rem;
+}
+.mono-meta dt { color: var(--ink-soft); }
+.mono-meta dd { margin: 0; font-weight: 600; }
+.mono-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.mono-hint { margin: 10px 0 0; font-size: .8rem; color: var(--ink-soft); }
+@media print {
+  .mono-section { margin: 0; padding: 0; }
+  .mono-card { border: 0; box-shadow: none; }
+  .mono-actions, .mono-hint, .mono-meta { display: none; }
+}

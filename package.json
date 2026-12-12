@@ -7,15 +7,17 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build:data": "python3 scripts/build_data.py",
-    "build": "python3 scripts/build_data.py && vite build --base ./",
-    "build:open-dir": "python3 scripts/build_data.py && vite build --base ./ && rm -rf release-open && cp -r dist release-open",
-    "build:closed-dir": "MAPS_RELEASE=closed python3 scripts/build_data.py && vite build --base ./ && rm -rf release-closed && cp -r dist release-closed",
+    "build:mono": "python3 scripts/build_mono_sheet.py",
+    "build": "python3 scripts/build_data.py && python3 scripts/build_mono_sheet.py && vite build --base ./",
+    "build:open-dir": "python3 scripts/build_data.py && python3 scripts/build_mono_sheet.py && vite build --base ./ && rm -rf release-open && cp -r dist release-open",
+    "build:closed-dir": "MAPS_RELEASE=closed python3 scripts/build_data.py && python3 scripts/build_mono_sheet.py && vite build --base ./ && rm -rf release-closed && cp -r dist release-closed",
     "build-batches": "bash scripts/build-batches.sh",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "server": "python3 server.py",
     "typecheck": "tsc --noEmit",
     "verify": "node verify/run-acceptance.cjs",
-    "verify:publisher": "node verify/run-publisher-flow.cjs"
+    "verify:publisher": "node verify/run-publisher-flow.cjs",
+    "verify:mono": "node verify/check-mono-geometry.cjs && node verify/run-mono-print.cjs && .venv/bin/python verify/analyze-paper.py"
   },
   "dependencies": {
     "react": "19.1.0",

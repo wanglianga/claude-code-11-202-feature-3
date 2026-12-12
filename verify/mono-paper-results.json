@@ -1,0 +1,463 @@
+{
+  "dpi": 150,
+  "papers": {
+    "large": {
+      "info": {
+        "sizeMm": [
+          166.54,
+          78.32
+        ],
+        "pixels150dpi": [
+          984,
+          463
+        ]
+      },
+      "checks": [
+        {
+          "name": "[large] 图框尺寸 166.4×78mm（±0.5mm）",
+          "ok": true,
+          "detail": "实测 166.54×78.32mm，偏差 0.14/0.32mm；984×463px@150dpi"
+        },
+        {
+          "name": "[large] 共用段之前·普通竖线 (138,120) 有实线笔迹",
+          "ok": true,
+          "detail": "带域黑占比 0.56"
+        },
+        {
+          "name": "[large] 共用段之前·无阶竖线 (96,190) 有虚线笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 共用段 (180,164) 上下两线均可辨且中间有白缝",
+          "ok": true,
+          "detail": "upper=0.80 gap=0.16 lower=0.63"
+        },
+        {
+          "name": "[large] 共用段 (260,164) 上下两线均可辨且中间有白缝",
+          "ok": true,
+          "detail": "upper=0.80 gap=0.30 lower=0.64"
+        },
+        {
+          "name": "[large] 分岔后·普通实线沿 y=164 向东 (360,164)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 分岔后·无阶虚线沿 y=136 向东 (370,136)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 分岔后·无阶下行段 (480,200) 虚线笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 上跨西侧虚线 (430,136) 连续",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 上跨东侧虚线 (465,136) 连续",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 普通竖线在上跨上方 (450,116) 与下方 (450,155) 各有继续",
+          "ok": true,
+          "detail": "above=0.44 below=0.44"
+        },
+        {
+          "name": "[large] 桥面板内普通竖线中断（无转向连接）",
+          "ok": true,
+          "detail": "deckTop=0.00 deckBottom=0.00"
+        },
+        {
+          "name": "[large] “不可转线”标注框内有文字笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 终点箭头/出口 (565,110) 有黑色笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 终点箭头/出口 (565,252) 有黑色笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 公开出口圆点 (30, 90) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 公开出口圆点 (568, 110) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 公开出口圆点 (568, 252) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 左上角楼层标题有字迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[large] 顶部图例区有字迹",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    "small": {
+      "info": {
+        "sizeMm": [
+          115.4,
+          54.36
+        ],
+        "pixels150dpi": [
+          682,
+          321
+        ]
+      },
+      "checks": [
+        {
+          "name": "[small] 图框尺寸 115.2×54mm（±0.5mm）",
+          "ok": true,
+          "detail": "实测 115.40×54.36mm，偏差 0.20/0.36mm；682×321px@150dpi"
+        },
+        {
+          "name": "[small] 共用段之前·普通竖线 (138,120) 有实线笔迹",
+          "ok": true,
+          "detail": "带域黑占比 0.59"
+        },
+        {
+          "name": "[small] 共用段之前·无阶竖线 (96,190) 有虚线笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 共用段 (180,164) 上下两线均可辨且中间有白缝",
+          "ok": true,
+          "detail": "upper=0.76 gap=0.14 lower=0.60"
+        },
+        {
+          "name": "[small] 共用段 (260,164) 上下两线均可辨且中间有白缝",
+          "ok": true,
+          "detail": "upper=0.75 gap=0.26 lower=0.61"
+        },
+        {
+          "name": "[small] 分岔后·普通实线沿 y=164 向东 (360,164)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 分岔后·无阶虚线沿 y=136 向东 (370,136)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 分岔后·无阶下行段 (480,200) 虚线笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 上跨西侧虚线 (430,136) 连续",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 上跨东侧虚线 (465,136) 连续",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 普通竖线在上跨上方 (450,116) 与下方 (450,155) 各有继续",
+          "ok": true,
+          "detail": "above=0.43 below=0.43"
+        },
+        {
+          "name": "[small] 桥面板内普通竖线中断（无转向连接）",
+          "ok": true,
+          "detail": "deckTop=0.00 deckBottom=0.00"
+        },
+        {
+          "name": "[small] “不可转线”标注框内有文字笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 终点箭头/出口 (565,110) 有黑色笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 终点箭头/出口 (565,252) 有黑色笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 公开出口圆点 (30, 90) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 公开出口圆点 (568, 110) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 公开出口圆点 (568, 252) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 左上角楼层标题有字迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[small] 顶部图例区有字迹",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    "wrapper-1-large": {
+      "info": {
+        "sizeMm": [
+          166.54,
+          77.98
+        ],
+        "pixels150dpi": [
+          984,
+          461
+        ]
+      },
+      "checks": [
+        {
+          "name": "[wrapper-1-large] 图框尺寸 166.4×78mm（±0.5mm）",
+          "ok": true,
+          "detail": "实测 166.54×77.98mm，偏差 0.14/0.02mm；984×461px@150dpi"
+        },
+        {
+          "name": "[wrapper-1-large] 共用段之前·普通竖线 (138,120) 有实线笔迹",
+          "ok": true,
+          "detail": "带域黑占比 0.56"
+        },
+        {
+          "name": "[wrapper-1-large] 共用段之前·无阶竖线 (96,190) 有虚线笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 共用段 (180,164) 上下两线均可辨且中间有白缝",
+          "ok": true,
+          "detail": "upper=1.00 gap=0.14 lower=0.67"
+        },
+        {
+          "name": "[wrapper-1-large] 共用段 (260,164) 上下两线均可辨且中间有白缝",
+          "ok": true,
+          "detail": "upper=1.00 gap=0.26 lower=0.69"
+        },
+        {
+          "name": "[wrapper-1-large] 分岔后·普通实线沿 y=164 向东 (360,164)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 分岔后·无阶虚线沿 y=136 向东 (370,136)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 分岔后·无阶下行段 (480,200) 虚线笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 上跨西侧虚线 (430,136) 连续",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 上跨东侧虚线 (465,136) 连续",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 普通竖线在上跨上方 (450,116) 与下方 (450,155) 各有继续",
+          "ok": true,
+          "detail": "above=0.44 below=0.44"
+        },
+        {
+          "name": "[wrapper-1-large] 桥面板内普通竖线中断（无转向连接）",
+          "ok": true,
+          "detail": "deckTop=0.00 deckBottom=0.00"
+        },
+        {
+          "name": "[wrapper-1-large] “不可转线”标注框内有文字笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 终点箭头/出口 (565,110) 有黑色笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 终点箭头/出口 (565,252) 有黑色笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 公开出口圆点 (30, 90) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 公开出口圆点 (568, 110) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 公开出口圆点 (568, 252) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 左上角楼层标题有字迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-1-large] 顶部图例区有字迹",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    "wrapper-2-small": {
+      "info": {
+        "sizeMm": [
+          115.4,
+          54.02
+        ],
+        "pixels150dpi": [
+          682,
+          319
+        ]
+      },
+      "checks": [
+        {
+          "name": "[wrapper-2-small] 图框尺寸 115.2×54mm（±0.5mm）",
+          "ok": true,
+          "detail": "实测 115.40×54.02mm，偏差 0.20/0.02mm；682×319px@150dpi"
+        },
+        {
+          "name": "[wrapper-2-small] 共用段之前·普通竖线 (138,120) 有实线笔迹",
+          "ok": true,
+          "detail": "带域黑占比 0.58"
+        },
+        {
+          "name": "[wrapper-2-small] 共用段之前·无阶竖线 (96,190) 有虚线笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 共用段 (180,164) 上下两线均可辨且中间有白缝",
+          "ok": true,
+          "detail": "upper=1.00 gap=0.11 lower=0.67"
+        },
+        {
+          "name": "[wrapper-2-small] 共用段 (260,164) 上下两线均可辨且中间有白缝",
+          "ok": true,
+          "detail": "upper=1.00 gap=0.31 lower=0.68"
+        },
+        {
+          "name": "[wrapper-2-small] 分岔后·普通实线沿 y=164 向东 (360,164)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 分岔后·无阶虚线沿 y=136 向东 (370,136)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 分岔后·无阶下行段 (480,200) 虚线笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 上跨西侧虚线 (430,136) 连续",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 上跨东侧虚线 (465,136) 连续",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 普通竖线在上跨上方 (450,116) 与下方 (450,155) 各有继续",
+          "ok": true,
+          "detail": "above=0.43 below=0.43"
+        },
+        {
+          "name": "[wrapper-2-small] 桥面板内普通竖线中断（无转向连接）",
+          "ok": true,
+          "detail": "deckTop=0.00 deckBottom=0.00"
+        },
+        {
+          "name": "[wrapper-2-small] “不可转线”标注框内有文字笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 终点箭头/出口 (565,110) 有黑色笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 终点箭头/出口 (565,252) 有黑色笔迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 公开出口圆点 (30, 90) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 公开出口圆点 (568, 110) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 公开出口圆点 (568, 252) 在位",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 左上角楼层标题有字迹",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "[wrapper-2-small] 顶部图例区有字迹",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  "total": 80,
+  "failed": 0
+}

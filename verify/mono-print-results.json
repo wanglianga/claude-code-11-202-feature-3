@@ -1,0 +1,81 @@
+{
+  "startedAt": "2026-12-12T10:32:25.522Z",
+  "viewport": {
+    "width": 1000,
+    "height": 740
+  },
+  "checks": [
+    {
+      "name": "A1 黑白制图入口渲染且预览图加载成功（SVG 固有尺寸 640×300 坐标系）",
+      "ok": true,
+      "detail": "natural=629×295"
+    },
+    {
+      "name": "A2 下载链接指向 public 黑白 SVG 且带 download 文件名",
+      "ok": true,
+      "detail": "./print/floor-2-mono.svg -> floor-2-mono.svg"
+    },
+    {
+      "name": "A3 站点响应 Content-Type 为 image/svg+xml",
+      "ok": true,
+      "detail": "image/svg+xml"
+    },
+    {
+      "name": "A4 下载字节与 dist 单份 SVG 完全一致（同一份文件）",
+      "ok": true,
+      "detail": "downloaded=12858B dist=12858B"
+    },
+    {
+      "name": "A5 单份 SVG ≤ 18 KiB",
+      "ok": true,
+      "detail": "12858 B"
+    },
+    {
+      "name": "B1 断网 file:// 打开后 SVG 正常渲染（有布局尺寸）",
+      "ok": true,
+      "detail": "{\"w\":628.90625,\"h\":294.796875,\"vb\":\"0 0 640 300\",\"wh\":\"166.4mm\",\"ht\":\"78mm\"}"
+    },
+    {
+      "name": "B2 打开过程零 http/https 外部请求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B3 无页面脚本错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B4 SVG 不含脚本/外链图片/外链字体/外部 href（自带打印所需内容）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B5 仅有的 http(s) 字符串是 SVG 命名空间 URI（不产生网络请求）",
+      "ok": true,
+      "detail": "http://www.w3.org/2000/svg"
+    },
+    {
+      "name": "C1 直接打印 large（166.4×78mm）PDF 已生成",
+      "ok": true,
+      "detail": "78392 B"
+    },
+    {
+      "name": "C1 直接打印 small（115.2×54mm）PDF 已生成",
+      "ok": true,
+      "detail": "77490 B"
+    },
+    {
+      "name": "C2 打印包装页输出含两页的 PDF",
+      "ok": true,
+      "detail": "140660 B"
+    }
+  ],
+  "artifacts": {
+    "pdf-large": "verify/mono-pdf/direct-large.pdf",
+    "pdf-small": "verify/mono-pdf/direct-small.pdf",
+    "pdf-wrapper": "verify/mono-pdf/wrapper-both.pdf"
+  },
+  "failed": 0,
+  "total": 13
+}

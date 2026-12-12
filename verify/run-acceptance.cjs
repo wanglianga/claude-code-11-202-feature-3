@@ -416,7 +416,9 @@ async function scenario3(browser) {
     const heldReq = net.entries.find((e) => /open\/floors\/2\.open\.json/.test(pathOf(e.url)));
     check('S3 原批次二楼请求已发出且旧图未返回（加载态）', !!heldReq && !heldReq.bodyBytes, heldReq ? pathOf(heldReq.url) : 'no request');
 
-    // 同页检查最新指引 → 封闭批次（新图不延迟）
+    // 同页检查最新指引 → 封闭批次（新图给 800ms 延迟，确保临时指引相位在旧图挂起期间
+    // 有确定可见帧；与 S2 同一代理延迟机制，避免零延迟下临时帧被立即替换的时序竞态）。
+    await ctrl('/delay', { match: 'closed/floors/2.closed.json', ms: 800, once: false });
     await ctrl('/switch', { mode: 'closed' });
     await page.click('#check-latest');
 
